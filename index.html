@@ -88,7 +88,7 @@ h1 span,h2 span{display:block;font-family:var(--serif);font-weight:400;font-size
 @media(max-height:700px) and (min-width:761px){#hero{padding-top:96px}#fan{margin-top:54px;margin-bottom:34px}.go{margin-top:20px}}
 #hero .lead{max-width:36em;margin:auto;color:var(--mid);font-size:clamp(17px,1.4vw,19px);text-wrap:balance}
 .go{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px}
-@media(max-width:760px){#hero{padding-top:104px}#fan{--w:33vw;margin-top:62px;margin-bottom:54px}.tile{transform:translate(calc(var(--i)*var(--w)*.62 + var(--push,0)*.6px),var(--y)) rotate(var(--r))}.tile.on{transform:translate(calc(var(--i)*var(--w)*.62),calc(var(--y) - 10px)) rotate(calc(var(--r)*.2)) scale(1.07)}.tile p{font-size:15px;max-width:214px}}
+@media(max-width:760px){#hero{padding-top:104px}h1 span{font-size:min(1.13em,12.7vw)}#fan{--w:33vw;margin-top:62px;margin-bottom:54px}.tile{z-index:calc(5 - max(var(--i),0 - var(--i)));transform:translate(calc(var(--i)*var(--w)*.72),var(--y)) rotate(var(--r));transition:transform .95s cubic-bezier(.4,0,.12,1)}.tile.on{z-index:9;transform:translate(0,-10px) scale(1.07);transition-duration:.55s}.tile p{font-size:15px;max-width:214px}}
 </style>
 <section id="hero">
   <div class="wrap"><h1>We build the part of your clinic <span>that doesn’t go home.</span></h1></div>
@@ -176,8 +176,8 @@ h1 span,h2 span{display:block;font-family:var(--serif);font-weight:400;font-size
  #clock{font-size:58px}#line{margin-top:10px;font-size:18px;height:2.6em}
  #ctl{left:10px;right:10px;bottom:6px;gap:4px}#time{display:none}#ctl button.t{padding:0 9px}
 }
-@media(max-width:760px){#night{width:calc(100% - 20px)}#film{height:min(88svh,780px);border-radius:34px}}
-#line{font-family:var(--serif);font-size:clamp(23px,2.700cqw,33px);line-height:1.14;letter-spacing:-.012em;margin-top:20px}@container(max-width:760px){#line{font-size:23px;margin-top:8px}}
+@media(max-width:760px){#night{width:calc(100% - 20px)}#film{height:100svh;min-height:707px;border-radius:34px}}
+#line{font-family:var(--serif);font-size:clamp(23px,2.700cqw,33px);line-height:1.14;letter-spacing:-.012em;margin-top:20px}@container(max-width:760px){#cap{top:22px}#clock{font-size:50px}#line{font-size:19.5px;margin-top:11px}#screen{font-size:16.2px}}
 
 </style>
 <section id="night" class="wrap">
@@ -364,12 +364,35 @@ const ask = k => {
   rep.innerHTML = '<span class="wait"><i></i><i></i><i></i></span>';
   t1 = setTimeout(() => { el.classList.add('re'); t1 = setTimeout(() => { rep.textContent = HAND[k][6]; }, 780); }, 620);
 };
-const ORDER = [3, 1, 5, 2, 4, 0, 6], NARROW = [3, 2, 4]; let turn = 0;
-const next = () => { clearTimeout(t2); if (held || !seen) return; const o = innerWidth <= 760 ? NARROW : ORDER; ask(o[turn++ % o.length]); if (!calm) t2 = setTimeout(next, 4200); };
+const small = () => innerWidth <= 760;
+// Phones: the row slides one card at a time, round and round, and each card has its chat when it reaches the middle.
+let mid = 3, begun = false, phone = null;
+const place = (k, still) => tiles.forEach((el, n) => {
+  const i = (n - k + 10) % 7 - 3, jump = still || Math.abs(i - el.style.getPropertyValue('--i')) > 3;   // the card leaving on the left rejoins on the right, off screen
+  if (jump) el.style.transition = 'none';
+  el.style.setProperty('--i', i); el.style.setProperty('--r', i * 4.2 + 'deg'); el.style.setProperty('--y', i * i * 3.2 + 'px');
+  if (jump) { el.offsetWidth; el.style.transition = ''; }
+});
+const slide = k => { clearTimeout(t1); clearTimeout(t2); tiles.forEach(el => el.classList.remove('on', 're')); live = -1; const wait = k === mid ? 0 : 560; mid = k; begun = true; place(k); t1 = setTimeout(() => ask(k), wait); };
+const arrange = () => {
+  if (small() === phone) return; phone = small(); clearTimeout(t1); live = -1;
+  tiles.forEach((el, n) => { el.className = 'tile' + (phone ? '' : n > 4 ? ' end' : n < 1 ? ' first' : ''); if (!phone) { el.style.setProperty('--i', n - 3); el.style.setProperty('--r', HAND[n][1] + 'deg'); el.style.setProperty('--y', HAND[n][2] + 'px'); } });
+  if (phone) place(mid, true);
+};
+arrange(); addEventListener('resize', arrange);
+const ORDER = [3, 1, 5, 2, 4, 0, 6]; let turn = 0, woke = false;
+const next = () => {
+  clearTimeout(t2); woke = true; if (held || !seen) return;
+  if (small()) { slide(begun ? (mid + 1) % 7 : mid); t2 = setTimeout(next, 4300); return; }
+  ask(ORDER[turn++ % 7]); if (!calm) t2 = setTimeout(next, 4200);
+};
 setTimeout(next, calm ? 0 : 1350);
-tiles.forEach((el, n) => { el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { held = true; clearTimeout(t2); ask(n); } }); el.addEventListener('click', () => { clearTimeout(t2); if (innerWidth > 760 || Math.abs(n - 3) < 2) ask(n); if (!held) t2 = setTimeout(next, 5200); }); });
-fan.addEventListener('pointerleave', () => { held = false; clearTimeout(t2); t2 = setTimeout(next, 1800); });
-new IntersectionObserver(e => { seen = e[0].isIntersecting; clearTimeout(t2); if (seen && live > -1) t2 = setTimeout(next, 2600); }).observe(fan);
+tiles.forEach((el, n) => {
+  el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !small()) { held = true; clearTimeout(t2); ask(n); } });
+  el.addEventListener('click', () => { clearTimeout(t2); if (small()) slide(n); else ask(n); if (!held) t2 = setTimeout(next, 5200); });
+});
+fan.addEventListener('pointerleave', () => { held = false; if (small()) return; clearTimeout(t2); t2 = setTimeout(next, 1800); });
+new IntersectionObserver(e => { seen = e[0].isIntersecting; clearTimeout(t2); if (seen && (live > -1 || begun || (woke && small()))) t2 = setTimeout(next, small() ? 900 : 2600); }).observe(fan);
 
 /* ---------- four jobs: scrolling shuffles the deck ---------- */
 const SAID = [['It replies in seconds.', 'Any hour, in Malayalam or English, while the phone is still in their hand.'], ['It books in three questions.', 'The finished request lands with the person you name.'], ['It reminds them. Twice.', '24 hours before, then 2 hours before, so the chair isn’t empty.'], ['It wins them back.', 'A friendly message and a new slot for the ones who didn’t show.']];
@@ -403,7 +426,7 @@ qs.forEach(d => d.querySelector('summary').addEventListener('click', e => { e.pr
 /* ---------- the wheel ---------- */
 const RING = ['cream', 'clock', 'leaf', 'bell', 'skin', 'water', 'chair', 'gel', 'hair', 'phone', 'silk', 'cream', 'clock', 'leaf', 'bell', 'water', 'chair', 'gel', 'silk'];
 $('#wheel>div').innerHTML = RING.map((r, n) => `<div class="pic i-${r}" style="--a:${n * 360 / RING.length}deg"></div>`).join('');
-$('#watch').addEventListener('click', () => $('#film').start());
+$('#watch').addEventListener('click', e => { if (small()) { e.preventDefault(); $('#film').scrollIntoView({ block: 'end', behavior: calm ? 'auto' : 'smooth' }); } $('#film').start(); });
 }
 </script>
 <script>
@@ -547,10 +570,13 @@ const draw = () => {
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 let base = '', amp = 1;
 const fit = () => {
-  const w = film.clientWidth, h = film.clientHeight, small = w <= 760, rig = $('#rig');
-  const room = small ? h - 142 - 58 : h - 40 - 76, H = small ? cl(room, 520, 720) : 748, k = Math.min(room / H, small ? (w - 28) / 360 : 1.25);
+  const w = film.clientWidth, small = w <= 760, rig = $('#rig'), H = 748;
+  // On phones the handset keeps its full shape, and the stage grows to fit it. clientHeight doesn't change when the browser bar hides.
+  const fits = Math.min((w - 40) / 360, Math.max(.7, (document.documentElement.clientHeight - 184) / H), 1);
+  film.style.height = small ? Math.round(130 + H * fits + 54) + 'px' : '';
+  const room = film.clientHeight - 40 - 76, k = small ? fits : Math.min(room / H, 1.25);
   rig.style.height = H + 'px'; rig.style.width = '360px';
-  rig.style.left = (small ? w / 2 : w * .73) - 180 + 'px'; rig.style.bottom = (small ? 58 : 76) + 'px';
+  rig.style.left = (small ? w / 2 : w * .73) - 180 + 'px'; rig.style.bottom = (small ? 54 : 76) + 'px';
   base = `scale(${k})`; amp = small ? .25 : 1; measure(); draw();
 };
 
