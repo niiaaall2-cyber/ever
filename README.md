@@ -7,7 +7,7 @@ The landing page for Ever Front Desk. Plain HTML, CSS and JavaScript, with no bu
 
 ## Change the WhatsApp number
 
-Open `index.html`, search for `const WHATSAPP = ''` and put the number between the quotes: digits only, with the country code. While it is empty, every "Message us" button opens an email to hello@everstudio.in.
+Open `index.html` and replace every `917025062428` with the new number: digits only, with the country code. Change the number shown on the page (`+91 70250 62428`) too.
 
 ## Deploy
 
