@@ -7,7 +7,7 @@ The landing page for Ever Front Desk. Plain HTML, CSS and JavaScript, with no bu
 
 ## Change the WhatsApp number
 
-Open `index.html` and replace every `917025062428` with the new number: digits only, with the country code. Change the number shown on the page (`+91 70250 62428`) too.
+Open `index.html` and replace every `917025062428` with the new number: digits only, with the country code.
 
 ## Deploy
 
