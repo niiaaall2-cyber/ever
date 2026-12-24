@@ -17,9 +17,10 @@
 <style>
 @font-face{font-family:Geist;font-weight:100 900;font-display:swap;src:url(assets/geist-f49f83ef.woff2) format("woff2");}
 @font-face{font-family:Geist;font-weight:100 900;font-display:swap;src:url(assets/geist-ext-999bb767.woff2) format("woff2");unicode-range:U+20A0-20C0}
+@font-face{font-family:"Instrument Serif";font-weight:400;font-display:swap;src:url(assets/instrument-serif-37ddf465.woff2) format("woff2");}
 @font-face{font-family:Manjari;font-weight:400;font-display:swap;size-adjust:108%;src:url(assets/manjari-1125a057.woff2) format("woff2");unicode-range:U+0D00-0D7F,U+200C-200D}
 
-:root{--bg:#fafafa;--ink:#131417;--mid:#55575e;--soft:#898b92;--line:rgba(19,20,23,.09);--out:cubic-bezier(.2,.9,.22,1);--pop:cubic-bezier(.3,1.5,.5,1)}
+:root{--bg:#fafafa;--ink:#131417;--mid:#55575e;--soft:#898b92;--red:#D6452B;--serif:"Instrument Serif",Georgia,serif;--line:rgba(19,20,23,.09);--out:cubic-bezier(.2,.9,.22,1);--pop:cubic-bezier(.3,1.5,.5,1)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Geist,Manjari,system-ui,sans-serif;letter-spacing:-.011em;-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -29,7 +30,7 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .wrap{width:min(1200px,100% - 40px);margin-inline:auto}
 h1,h2{font-weight:500;letter-spacing:-.048em;line-height:1.02;text-wrap:balance;text-align:center}
 h1{font-size:clamp(42px,min(5.500vw,9.400vh),80px)}h2{font-size:clamp(36px,4.3vw,62px)}
-h1 span,h2 span{display:block;color:var(--soft)}
+h1 span,h2 span{display:block;font-family:var(--serif);font-weight:400;font-size:1.13em;line-height:1;letter-spacing:-.022em;color:var(--soft)}
 .btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 26px;border-radius:26px;font-weight:500;text-decoration:none;white-space:nowrap;transition:transform .2s,box-shadow .2s,background-color .2s}
 .btn:active{transform:scale(.975)}
 .dark{color:#fff;background:linear-gradient(#34363c,#111214 88%);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 1px rgba(0,0,0,.5),0 10px 22px -8px rgba(19,20,23,.42)}
@@ -43,7 +44,7 @@ h1 span,h2 span{display:block;color:var(--soft)}
 .i-leaf{background-image:url(assets/leaf-23ee81dd.webp)}
 .i-gel{background-image:url(assets/gel-c6288512.webp)}
 .i-skin{background-image:url(assets/skin-1682bb38.webp)}
-.i-phone{background-image:url(assets/phone-57e9637b.webp)}
+.i-phone{background-image:url(assets/phone-b1384297.webp)}
 .i-bell{background-image:url(assets/bell-3b90d93b.webp)}
 .i-clock{background-image:url(assets/clock-4397aa85.webp)}
 .i-chair{background-image:url(assets/chair-0a869144.webp)}
@@ -55,7 +56,8 @@ h1 span,h2 span{display:block;color:var(--soft)}
 #nav{position:fixed;z-index:50;inset:14px 0 auto;pointer-events:none}
 #nav>div{pointer-events:auto;width:min(1200px,100% - 24px);height:60px;margin:auto;padding:0 8px 0 22px;border-radius:30px;display:flex;align-items:center;gap:30px;font-size:15.500px;font-weight:500;transition:width .6s var(--out),background-color .3s,box-shadow .3s}
 #nav.off>div{width:min(660px,100% - 24px);background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 0 0 1px var(--line),0 14px 34px -16px rgba(19,20,23,.25)}
-#nav a{text-decoration:none}#nav .logo{font-size:25px;font-weight:600;letter-spacing:-.065em;margin-right:auto;line-height:44px}
+#nav a{text-decoration:none}.ever{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}.ever b{font-weight:400;color:var(--red)}
+#nav .logo{font-size:35px;margin-right:auto;line-height:44px;padding-bottom:5px}
 #nav .lk{line-height:44px;color:var(--mid);transition:color .2s}#nav .lk:hover{color:var(--ink)}
 #nav .btn{height:44px;padding:0 20px;border-radius:22px}
 @media(max-width:680px){#nav .lk{display:none}}
@@ -63,8 +65,9 @@ h1 span,h2 span{display:block;color:var(--soft)}
 </head>
 <body>
 
-<header id="nav"><div><a class="logo" href="#start" aria-label="Ever, back to top">ever</a><a class="lk" href="#does">What it does</a><a class="lk" href="#price">Price</a><a class="lk" href="#faq">Questions</a><a class="btn dark" data-msg href="mailto:hello@everstudio.in">Message us</a></div></header>
+<header id="nav"><div><a class="logo ever" href="#start" aria-label="Ever, back to top">ever<b>.</b></a><a class="lk" href="#does">What it does</a><a class="lk" href="#price">Price</a><a class="lk" href="#faq">Questions</a><a class="btn dark" data-msg href="mailto:hello@everstudio.in">Message us</a></div></header>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="star" viewBox="0 0 100 100"><path fill="currentColor" transform="translate(-13.808383233532936 217.5688622754491) scale(0.2874251497005988 -0.2874251497005988)" d="M222 416Q203 416 193.0 428.0Q183 440 183 455Q183 471 189.5 484.5Q196 498 203.5 515.5Q211 533 214 558Q215 564 211.5 565.5Q208 567 203 563Q173 538 161.5 517.0Q150 496 130 485Q117 478 102.0 480.5Q87 483 77 499Q68 516 73.0 531.0Q78 546 91 553Q105 561 120.5 562.0Q136 563 154.5 565.0Q173 567 196 577Q202 579 202.0 583.0Q202 587 196 589Q173 600 154.5 601.5Q136 603 120.5 604.0Q105 605 91 613Q78 621 73.0 636.0Q68 651 77 667Q87 683 102.0 686.0Q117 689 130 681Q144 673 153.0 660.5Q162 648 173.0 633.0Q184 618 204 602Q209 598 212.0 600.0Q215 602 214 608Q211 634 203.5 651.0Q196 668 189.5 682.0Q183 696 183 711Q183 726 193.0 738.0Q203 750 222 750Q241 750 251.0 738.0Q261 726 261 711Q261 696 254.5 682.0Q248 668 240.5 651.0Q233 634 230 608Q229 602 232.5 600.0Q236 598 240 602Q261 618 271.5 633.0Q282 648 291.0 660.5Q300 673 314 681Q327 689 342.0 686.0Q357 683 367 667Q376 651 371.0 636.0Q366 621 353 613Q339 605 323.5 604.0Q308 603 289.5 601.5Q271 600 248 589Q242 587 242.0 583.0Q242 579 248 577Q271 567 289.5 565.0Q308 563 323.5 562.0Q339 561 353 553Q366 546 371.0 531.0Q376 516 367 499Q357 483 342.0 480.5Q327 478 314 485Q295 496 283.0 517.0Q271 538 241 563Q237 567 233.0 565.5Q229 564 230 558Q233 533 240.5 515.5Q248 498 254.5 484.5Q261 471 261 455Q261 440 251.0 428.0Q241 416 222 416Z"/></symbol></svg>
 <main id="start">
 <style>
 #hero{padding:clamp(108px,17vh,168px) 0 clamp(70px,10vh,120px);text-align:center;overflow:clip}
@@ -82,6 +85,7 @@ h1 span,h2 span{display:block;color:var(--soft)}
 .tile.on .ask,.tile.re .rep{opacity:1;transform:none}
 .wait{display:inline-flex;gap:4px;padding:6px 1px 4px}.wait i{width:7px;height:7px;border-radius:50%;background:#a9abb1;animation:wait 1s infinite}.wait i:nth-child(2){animation-delay:.14s}.wait i:nth-child(3){animation-delay:.28s}
 @keyframes wait{0%,60%,100%{transform:none;opacity:.55}30%{transform:translateY(-4px);opacity:1}}
+@media(max-height:700px) and (min-width:761px){#hero{padding-top:96px}#fan{margin-top:54px;margin-bottom:34px}.go{margin-top:20px}}
 #hero .lead{max-width:36em;margin:auto;color:var(--mid);font-size:clamp(17px,1.4vw,19px);text-wrap:balance}
 .go{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px}
 @media(max-width:760px){#hero{padding-top:104px}#fan{--w:33vw;margin-top:62px;margin-bottom:54px}.tile{transform:translate(calc(var(--i)*var(--w)*.62 + var(--push,0)*.6px),var(--y)) rotate(var(--r))}.tile.on{transform:translate(calc(var(--i)*var(--w)*.62),calc(var(--y) - 10px)) rotate(calc(var(--r)*.2)) scale(1.07)}.tile p{font-size:15px;max-width:214px}}
@@ -108,17 +112,17 @@ h1 span,h2 span{display:block;color:var(--soft)}
 
 /* ---------- phone ---------- */
 #rig{position:absolute;perspective:1700px;transform-origin:50% 100%}
-#phone{position:relative;width:360px;height:100%;border-radius:54px;padding:10px;background:linear-gradient(115deg,#6d7076,#2b2d31 18%,#17181b 50%,#33353a 82%,#8a8d93);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.16),inset 0 0 0 5px #060607}
-#phone::before,#phone::after{content:"";position:absolute;border-radius:2px;background:#3a3c41;right:-3px;width:3px}
-#phone::before{top:150px;height:52px}#phone::after{top:226px;height:82px}
-.cast{position:absolute;inset:0;border-radius:54px;opacity:0}
+#phone{position:relative;width:360px;height:100%;border-radius:61px;padding:11px;background:linear-gradient(112deg,#b9b5ae,#77746f 9%,#4b4946 30%,#5d5b57 58%,#8b8883 88%,#cfcbc4);box-shadow:inset 0 0 0 .8px rgba(255,255,255,.4),inset 0 0 3px 1px rgba(0,0,0,.45)}
+#phone::before,#phone::after{content:"";position:absolute;width:3px;z-index:-1}
+#phone::before{left:-2.5px;top:126px;height:176px;border-radius:2px 0 0 2px;background:linear-gradient(#6f6c67 0 28px,transparent 28px 54px,#6f6c67 54px 108px,transparent 108px 122px,#6f6c67 122px)}#phone::after{right:-2.5px;top:196px;height:86px;border-radius:0 2px 2px 0;background:#7d7a75}
+.cast{position:absolute;inset:0;border-radius:61px;opacity:0}
 #c0{box-shadow:0 50px 90px rgba(0,0,0,.6),0 0 160px rgba(120,160,220,.16)}
 #c1{box-shadow:44px 60px 70px rgba(48,62,74,.42),10px 14px 22px rgba(48,62,74,.34)}
 #c2{box-shadow:-58px 46px 74px rgba(92,38,12,.5),-12px 12px 22px rgba(92,38,12,.36)}
 #screen{--bg:color-mix(in oklab,#0d1114,#f1ece4 calc(var(--day)*100%));--in:color-mix(in oklab,#20272b,#ffffff calc(var(--day)*100%));--out:color-mix(in oklab,#17493d,#d5f2d6 calc(var(--day)*100%));--tx:color-mix(in oklab,#eceff0,#12191b calc(var(--txt)*100%));--mut:color-mix(in oklab,#93a0a5,#5d696d calc(var(--txt)*100%));--bar:color-mix(in oklab,#171d20,#fbf9f6 calc(var(--day)*100%));--act:color-mix(in oklab,#6fd6ae,#0b7555 calc(var(--txt)*100%));
- position:relative;height:100%;border-radius:44px;overflow:hidden;background:var(--bg);color:var(--tx);display:flex;flex-direction:column;font-size:15px;line-height:1.36}
-#stat{background:var(--bar);height:42px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:6px 26px 0;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
-#stat i{position:absolute;left:50%;top:13px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 42% 38%,#2d3c55 0,#0a0c10 46%,#000)}
+ position:relative;height:100%;border-radius:50px;overflow:hidden;box-shadow:0 0 0 7.5px #050506;background:var(--bg);color:var(--tx);display:flex;flex-direction:column;font-size:15px;line-height:1.36}
+#stat{background:var(--bar);height:50px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:3px 25px 0 38px;font-size:15.5px;letter-spacing:-.02em;font-weight:600;font-variant-numeric:tabular-nums}
+#stat i{position:absolute;left:50%;top:11px;width:98px;height:29px;margin-left:-49px;border-radius:15px;background:radial-gradient(circle at 83px 14px,#27364f 0,#0d1320 3.5px,#0a0a0c 5.5px,#000 6.5px)}
 #top{background:var(--bar);flex:none;height:62px;display:flex;align-items:center;gap:11px;padding:0 16px 4px 12px}
 #top svg{flex:none}#top b{display:block;font-weight:600;font-size:16.5px;line-height:1.2;letter-spacing:-.01em}#top span{font-size:12.5px;color:var(--mut)}
 #face{flex:none;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#ffd9c4,#d88b74 52%,#8d4640);display:grid;place-items:center;color:#fff;font-weight:500;font-size:18px}
@@ -141,17 +145,17 @@ h1 span,h2 span{display:block;color:var(--soft)}
 .card b{font-weight:600}.card span{color:var(--mut);font-size:13.5px}
 .dots{display:flex;gap:5px;padding:7px 3px 8px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--mut)}
 #comp{flex:none;background:var(--bar);padding:8px 10px;display:flex;gap:8px;align-items:center}
-#field{flex:1;min-height:40px;border-radius:20px;background:color-mix(in srgb,var(--tx) 8%,transparent);padding:9px 15px;line-height:22px;color:var(--mut)}
+#field{flex:1;min-height:36px;border-radius:18px;background:var(--in);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tx) 13%,transparent);padding:7px 14px;line-height:22px;color:var(--mut)}
 #field.on{color:var(--tx)}
 #field u{display:inline-block;width:2px;height:18px;margin:0 0 -4px 1px;background:var(--act)}
-#go{flex:none;width:40px;height:40px;border-radius:50%;background:var(--act);color:var(--bg);display:grid;place-items:center}
-#board{flex:none;height:0;overflow:hidden;background:var(--bar)}
+#go{flex:none;height:36px;display:flex;align-items:center;gap:14px;padding:0 3px 0 5px}#go.on{width:36px;padding:0;justify-content:center;border-radius:50%;background:var(--act);color:var(--bg)}
+#board{flex:none;height:0;overflow:hidden;background:color-mix(in oklab,#1b2124,#d6d8dc calc(var(--day)*100%))}
 #board>div{height:192px;padding:5px 4px 0;display:grid;grid-template-rows:repeat(4,39px);gap:7px}
 #board p{margin:0;display:flex;justify-content:center;gap:5px}
-#board s{flex:0 0 28.5px;display:grid;place-items:center;border-radius:7px;text-decoration:none;font-size:18px;background:color-mix(in srgb,var(--tx) 11%,transparent)}
-#board s.sp{flex:0 0 190px;font-size:13px;color:var(--mut)}#board s.wd{flex:0 0 62px;font-size:14px}
-#board s.hit{background:color-mix(in srgb,var(--tx) 36%,transparent)}
-#home{flex:none;height:22px;background:var(--bar);display:grid;place-items:center}#home::after{content:"";width:118px;height:4px;border-radius:2px;background:var(--tx);opacity:.8}
+#board s{flex:0 0 28.3px;display:grid;place-items:center;border-radius:7px;text-decoration:none;font-size:20px;background:color-mix(in oklab,#4a5156,#fff calc(var(--day)*100%));box-shadow:0 1px 0 rgba(0,0,0,.28)}#board s.fn{flex-basis:40px;margin-inline:4px;background:color-mix(in oklab,#2c3236,#c3c6cb calc(var(--day)*100%))}#board s.wd{background:color-mix(in oklab,#2c3236,#c3c6cb calc(var(--day)*100%))}
+#board s.sp{flex:0 0 172px;font-size:15px}#board s.wd{flex:0 0 72px;font-size:15px}
+#board s.hit{background:color-mix(in oklab,#8b9399,#a9adb3 calc(var(--day)*100%))}
+#home{flex:none;height:22px;background:var(--bar);display:grid;place-items:center}#home::after{content:"";width:122px;height:4.5px;border-radius:3px;background:var(--tx);opacity:.92}
 
 /* ---------- player ---------- */
 #play{position:absolute;inset:0;display:grid;place-items:center;z-index:3;width:100%}
@@ -173,6 +177,7 @@ h1 span,h2 span{display:block;color:var(--soft)}
  #ctl{left:10px;right:10px;bottom:6px;gap:4px}#time{display:none}#ctl button.t{padding:0 9px}
 }
 @media(max-width:760px){#night{width:calc(100% - 20px)}#film{height:min(88svh,780px);border-radius:34px}}
+#line{font-family:var(--serif);font-size:clamp(23px,2.700cqw,33px);line-height:1.14;letter-spacing:-.012em;margin-top:20px}@container(max-width:760px){#line{font-size:23px;margin-top:8px}}
 
 </style>
 <section id="night" class="wrap">
@@ -182,11 +187,10 @@ h1 span,h2 span{display:block;color:var(--soft)}
   <div id="cap"><div id="clock"></div><div id="line"></div></div>
   <div id="rig"><div class="cast" id="c0"></div><div class="cast" id="c1"></div><div class="cast" id="c2"></div>
     <div id="phone"><div id="screen">
-      <div id="stat"><span></span><i></i><svg width="44" height="13" viewBox="0 0 44 13" fill="currentColor"><path d="M0 9h3v4H0zM5 6h3v7H5zM10 3h3v10h-3zM15 0h3v13h-3z"/><rect x="24.5" y="1.5" width="16" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="26.5" y="3.5" width="9" height="6" rx="1.4"/><path d="M42 5h1.6v3H42z"/></svg></div>
-      <div id="top"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.500 4.500 7 11l6.500 6.500"/></svg><div id="face">L</div><div style="flex:1"><b>Lumen Skin Clinic</b><span id="pres">online</span></div>
-        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4.600 3.500h3l1.500 4-2 1.500a11 11 0 0 0 5.900 5.900l1.500-2 4 1.500v3a1.600 1.600 0 0 1-1.700 1.600A15.300 15.300 0 0 1 3 5.200a1.600 1.600 0 0 1 1.600-1.700z"/></svg></div>
+      <div id="stat"><span></span><i></i><svg width="72" height="14" viewBox="0 0 72 14" fill="currentColor"><rect x="0" y="8.500" width="3.300" height="4.500" rx="1"/><rect x="4.900" y="6" width="3.300" height="7" rx="1"/><rect x="9.800" y="3.400" width="3.300" height="9.600" rx="1"/><rect x="14.700" y="1" width="3.300" height="12" rx="1"/><path d="M32 2.900c2.300 0 4.400.9 6 2.400l1.300-1.400A10.700 10.700 0 0 0 32 1c-2.800 0-5.400 1.100-7.300 2.900L26 5.300a8.700 8.700 0 0 1 6-2.400zm0 3.700c1.300 0 2.500.5 3.400 1.300l1.300-1.400a6.900 6.900 0 0 0-9.400 0l1.300 1.400c.9-.8 2.100-1.300 3.400-1.300zm0 3.500c-.9 0-1.600.3-2.200.9L32 13.300l2.200-2.300c-.6-.6-1.300-.9-2.200-.9z"/><rect x="45.500" y="1.500" width="22.500" height="11" rx="3.600" fill="none" stroke="currentColor" opacity=".45"/><rect x="47.300" y="3.300" width="16" height="7.400" rx="2.100"/><path d="M69.500 5v4c.9-.3 1.500-1.100 1.500-2s-.6-1.700-1.500-2z" opacity=".5"/></svg></div>
+      <div id="top"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.500 4.500 7 11l6.500 6.500"/></svg><div id="face">L</div><div style="flex:1"><b>Lumen Skin Clinic</b><span id="pres">online</span></div><svg width="25" height="22" viewBox="0 0 25 22" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round"><rect x="1.500" y="4.500" width="14.500" height="13" rx="3.600"/><path d="m16 9.600 5.600-3.400a.8.8 0 0 1 1.200.7v8.200a.8.8 0 0 1-1.200.7L16 12.400z"/></svg><svg style="margin-left:7px" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4.600 3.500h3l1.500 4-2 1.500a11 11 0 0 0 5.900 5.900l1.500-2 4 1.500v3a1.600 1.600 0 0 1-1.700 1.600A15.300 15.300 0 0 1 3 5.200a1.600 1.600 0 0 1 1.600-1.700z"/></svg></div>
       <div id="log"><div id="rows"></div></div>
-      <div id="comp"><div id="field"></div><div id="go"></div></div>
+      <div id="comp"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" style="flex:none"><path d="M12 4.500v15M4.500 12h15"/></svg><div id="field"></div><div id="go"></div></div>
       <div id="board"><div></div></div>
       <div id="home"></div>
     </div></div>
@@ -206,7 +210,7 @@ h1 span,h2 span{display:block;color:var(--soft)}
 #does h2{margin-bottom:0}
 #track{height:500vh;position:relative}
 #stage{position:sticky;top:0;height:100svh;min-height:560px;overflow:clip;display:grid;grid-template-rows:minmax(0,1fr) auto auto;justify-items:center;padding:clamp(94px,12vh,120px) 20px clamp(20px,4.500vh,52px)}
-#deck{--h:min(calc(100svh - 372px),480px,calc((100vw - 104px)*1.2));position:relative;width:calc(var(--h)*.8333);height:var(--h);align-self:center}
+#deck{--h:min(max(100svh - 396px,286px),480px,calc((100vw - 104px)*1.2));position:relative;width:calc(var(--h)*.8333);height:var(--h);align-self:center}
 .slab{position:absolute;inset:0;will-change:transform}
 .slab>.pic{height:100%;border-radius:clamp(34px,3.600vw,50px);border:clamp(7px,.7vw,10px) solid #fff;background-origin:border-box;box-shadow:0 0 0 1px rgba(19,20,23,.05),0 44px 70px -34px var(--g),0 18px 36px -18px rgba(19,20,23,.28)}
 .st{position:absolute;width:max-content;max-width:min(268px,72vw);background:#fff;border-radius:22px;padding:12px 17px 13px;font-size:16px;line-height:1.32;font-weight:500;box-shadow:0 0 0 1px var(--line),0 22px 40px -14px rgba(19,20,23,.34);transition:opacity .22s,transform .5s var(--pop)}
@@ -221,8 +225,8 @@ h1 span,h2 span{display:block;color:var(--soft)}
 .slab:not([data-s="0"]) #slip .d,.slab[data-s="2"] #slip .e,.slab[data-s="3"] #slip .e{background:#1a4fe0;color:#fff}
 #slip footer{position:relative;height:42px;margin-top:10px;border-radius:14px;overflow:hidden;background:#f3f3f5;color:var(--soft);font-size:14.500px;display:grid;place-items:center}
 #slip footer b{position:absolute;inset:0;display:flex;gap:8px;align-items:center;justify-content:center;background:var(--ink);color:#fff;font-weight:500;transform:translateY(101%);transition:transform .45s var(--out)}.slab[data-s="3"] #slip footer b{transform:none}
-#said{position:relative;width:min(560px,100%);height:clamp(112px,15vh,132px);margin-top:clamp(26px,6vh,64px);text-align:center;font-size:clamp(20px,1.800vw,25px);line-height:1.3;letter-spacing:-.024em}
-#said p{position:absolute;inset:0 0 auto;text-wrap:balance}#said strong{font-weight:550}#said span{color:var(--soft)}
+#said{position:relative;width:min(560px,100%);height:clamp(118px,16vh,140px);margin-top:clamp(26px,6vh,64px);text-align:center;font-size:clamp(20px,1.800vw,25px);line-height:1.3;letter-spacing:-.024em}
+#said p{position:absolute;inset:0 0 auto;text-wrap:balance}#said strong{display:block;font-family:var(--serif);font-weight:400;font-size:1.62em;line-height:1.1;letter-spacing:-.02em;margin-bottom:6px}#said span{font-size:clamp(17px,1.350vw,19px);letter-spacing:-.015em;line-height:1.4;display:block}#said span{color:var(--soft)}
 #tabs{display:flex;padding:5px;border-radius:26px;background:#efeff1}
 #tabs button{height:44px;padding:0 clamp(13px,1.500vw,20px);border-radius:22px;font-size:15px;font-weight:500;color:var(--mid);transition:background-color .3s,color .3s,box-shadow .3s}
 #tabs [aria-current=true]{background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line),0 5px 12px -5px rgba(19,20,23,.22)}
@@ -250,36 +254,39 @@ h1 span,h2 span{display:block;color:var(--soft)}
 <style>
 #price{padding:clamp(70px,11vh,130px) 0 clamp(110px,17vh,190px)}
 #plans{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:clamp(40px,6.500vh,70px)}
-.plan{position:relative;border-radius:44px;padding:clamp(28px,3.200vw,46px);display:flex;flex-direction:column;background:#fff;box-shadow:0 0 0 1px var(--line),0 40px 70px -50px rgba(19,20,23,.35);overflow:hidden}
-.plan h3{font-size:clamp(26px,2.300vw,32px);font-weight:500;letter-spacing:-.035em;line-height:1.15}.plan h3+p{color:var(--mid)}
+.plan{--tile:#f3f3f5;position:relative;border-radius:44px;padding:clamp(28px,3.200vw,46px);display:flex;flex-direction:column;background:#fff;box-shadow:0 0 0 1px var(--line),0 40px 70px -50px rgba(19,20,23,.35);overflow:hidden}
+.plan h3{font-family:var(--serif);font-size:clamp(38px,3.300vw,47px);font-weight:400;letter-spacing:-.02em;line-height:1;margin-bottom:5px}.plan h3+p{color:var(--mid)}
 .plan .sum{margin-top:clamp(150px,17.500vw,248px);font-size:clamp(56px,6.600vw,96px);line-height:.95;font-weight:500;letter-spacing:-.065em}
-.plan .per{margin-top:12px;color:var(--mid);min-height:3em}
-.plan ul{margin:26px 0 34px;border-top:1px solid var(--line)}.plan li{padding:13px 0;border-bottom:1px solid var(--line)}
+.plan .sum{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px}.plan .sum small{white-space:nowrap;line-height:1.2;font-size:clamp(17px,1.500vw,21px);font-weight:400;letter-spacing:-.015em;color:var(--mid)}
+.plan .setup{margin-top:24px;padding:16px 20px 17px;border-radius:22px;background:var(--tile)}.plan .setup p{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.plan .setup strong{font-weight:500}.plan .setup b{font-size:24px;font-weight:500;letter-spacing:-.04em}.plan .setup span{display:block;margin-top:3px;font-size:15px;line-height:1.4;color:var(--mid)}
+.plan ul{margin:30px 0 36px;display:grid;gap:19px}.plan li{display:grid;grid-template-columns:17px minmax(0,1fr);gap:15px;align-items:start}
+.star{width:17px;height:17px;margin-top:3px;color:var(--red)}.care .star{color:#fff}.plan li strong{display:block;font-weight:500;line-height:1.3;letter-spacing:-.018em}.plan li span{display:block;font-size:15px;line-height:1.4;color:var(--mid);margin-top:2px}
 .plan .btn{margin-top:auto}
-.plan .deal{display:flex;align-items:center;gap:14px;font-weight:500}.plan .deal b{margin-left:auto;padding:4px 13px 5px;margin-block:-4px;border-radius:16px;font-weight:500;background:#e3f4e9;color:#0b5a3b}
-.care{--line:rgba(255,255,255,.24);--mid:rgba(255,255,255,.88);background:#1550d8;color:#fff;box-shadow:0 60px 90px -50px rgba(21,80,216,.85)}
+.care{--tile:rgba(255,255,255,.13);--line:rgba(255,255,255,.24);--mid:rgba(255,255,255,.88);background:#1550d8;color:#fff;box-shadow:0 34px 60px -38px rgba(21,80,216,.75)}
 .plan .pic{position:absolute;background-repeat:no-repeat;background-size:contain;pointer-events:none}.plan .i-key{right:-3%;top:1%;width:72%;aspect-ratio:1000/760}.plan .i-bellcut{right:-1%;top:-9%;width:61%;aspect-ratio:5/6}
 .plan>*:not(.pic){position:relative}.care .btn{background:#fff;color:var(--ink);box-shadow:0 12px 26px -10px rgba(4,20,70,.6)}
-#vows{display:grid;grid-template-columns:repeat(3,1fr);gap:22px clamp(24px,4vw,56px);margin-top:clamp(40px,6vh,64px)}
+#vows{display:grid;grid-template-columns:repeat(3,1fr);gap:22px clamp(24px,4vw,56px);margin-top:clamp(60px,10vh,96px)}
 #vows h3{font-size:20px;font-weight:500;letter-spacing:-.024em;margin-bottom:5px}#vows p{color:var(--mid);font-size:16px}
-@media(max-width:900px){#plans,#vows{grid-template-columns:1fr}.plan{border-radius:36px}.plan .sum{margin-top:clamp(190px,46vw,300px);font-size:clamp(60px,18vw,96px)}.plan .per{min-height:0}.plan .i-key{width:min(80%,440px);right:-2%;top:26px}.plan .i-bellcut{width:min(66%,360px);right:-4%;top:-10px}}
+@media(max-width:900px){#plans,#vows{grid-template-columns:1fr}.plan{border-radius:36px}.plan .sum{margin-top:clamp(190px,46vw,300px);font-size:clamp(50px,14.600vw,96px)}.plan .i-key{width:min(80%,440px);right:-2%;top:26px}.plan .i-bellcut{width:min(66%,360px);right:-4%;top:-10px}}
 </style>
 <section id="price" class="wrap">
-  <h2>One build. <span>Two ways to have it.</span></h2>
+  <h2>One price a month. <span>Everything included.</span></h2>
   <div id="plans">
-    <article class="plan"><div class="pic i-key"></div><h3>Install</h3><p>Yours to own and run.</p>
-      <p class="sum">₹30,000</p><p class="per">once. Half to start, half at handover.</p>
-      <ul><li class="deal">First five clinics pay<b>₹20,000</b></li><li>All four jobs, in Malayalam and English</li><li>Live within 48 hours of account access, or your advance back</li><li>A recorded walkthrough and a guide for your staff</li><li>14 days of questions after handover</li></ul>
-      <a class="btn dark" data-msg href="mailto:hello@everstudio.in">Ask about Install</a></article>
+    <article class="plan"><div class="pic i-key"></div><h3>Always On</h3><p>Your front desk, open all hours.</p>
+      <p class="sum">₹5,000<small>a month</small></p>
+      <div class="setup"><p><strong>Setup, once</strong><b>₹20,000</b></p><span>For the first five clinics, then ₹30,000. Half to start, half at handover.</span></div>
+      <ul><li><svg class="star" aria-hidden="true"><use href="#star"/></svg><div><strong>All four jobs</strong><span>Reply, book, remind and win back, in Malayalam and English</span></div></li><li><svg class="star" aria-hidden="true"><use href="#star"/></svg><div><strong>Every running cost</strong><span>WhatsApp fees, the platform, hosting and the AI, for up to 1,000 conversations a month</span></div></li><li><svg class="star" aria-hidden="true"><use href="#star"/></svg><div><strong>Live in 48 hours</strong><span>Counted from account access, or your advance comes back</span></div></li><li><svg class="star" aria-hidden="true"><use href="#star"/></svg><div><strong>A handover your staff can follow</strong><span>A recorded walkthrough and a written guide</span></div></li><li><svg class="star" aria-hidden="true"><use href="#star"/></svg><div><strong>14 days of questions</strong><span>Ask us anything after the handover</span></div></li></ul>
+      <a class="btn dark" data-msg href="mailto:hello@everstudio.in">Ask about Always On</a></article>
     <article class="plan care"><div class="pic i-bellcut"></div><h3>Care</h3><p>We run it for you.</p>
-      <p class="sum">₹10,000</p><p class="per">a month, plus ₹10,000 to set up. Three months minimum.</p>
-      <ul><li>Everything in the build, live just as fast</li><li>A campaign to your past patients, every month</li><li>Upkeep and tuning, so it stays accurate</li><li>A one-page report, every month</li><li>If month one recovers less than its fee, month two is free</li></ul>
+      <p class="sum">₹15,000<small>a month</small></p>
+      <div class="setup"><p><strong>Setup, once</strong><b>₹10,000</b></p><span>Setup and the first month up front. Three months minimum.</span></div>
+      <ul><li><svg class="star" aria-hidden="true"><use href="#star"/></svg><div><strong>Everything in Always On</strong><span>Live just as fast, with every running cost covered</span></div></li><li><svg class="star" aria-hidden="true"><use href="#star"/></svg><div><strong>A campaign every month</strong><span>Written by us and sent to up to 1,000 of your past patients</span></div></li><li><svg class="star" aria-hidden="true"><use href="#star"/></svg><div><strong>Upkeep and tuning</strong><span>So your prices, timings and answers stay right</span></div></li><li><svg class="star" aria-hidden="true"><use href="#star"/></svg><div><strong>A one-page report</strong><span>What was answered, booked and recovered that month</span></div></li><li><svg class="star" aria-hidden="true"><use href="#star"/></svg><div><strong>Month two free</strong><span>If month one recovers less than its fee</span></div></li></ul>
       <a class="btn" data-msg href="mailto:hello@everstudio.in">Ask about Care</a></article>
   </div>
   <div id="vows">
     <div><h3>It never plays doctor.</h3><p>Safety, side effects and results go straight to your staff, every time.</p></div>
-    <div><h3>It’s yours, even if you leave us.</h3><p>The number, the account and the patient data are in your clinic’s name from day one.</p></div>
-    <div><h3>No hidden bill.</h3><p>WhatsApp and messaging fees are usually ₹1,500 to ₹3,000 a month, paid straight to the providers.</p></div>
+    <div><h3>It’s yours, even if you leave us.</h3><p>The number, the account and the patient data are in your clinic’s name from day one. If you go, only the running fees move to you.</p></div>
+    <div><h3>Running costs are on us.</h3><p>WhatsApp’s message fees, the platform, the hosting and the AI are already in your price. One bill, from us.</p></div>
   </div>
 </section>
 
@@ -303,7 +310,8 @@ h1 span,h2 span{display:block;color:var(--soft)}
   <details><summary>Does it speak Malayalam?<i></i></summary><div><p>Yes, Malayalam and English. Arabic, Tamil and others can be added for ₹5,000 each, tested with a native speaker first.</p></div></details>
   <details><summary>What do I need to give you?<i></i></summary><div><p>Your number, your treatment list with prices, your timings, and the name of the person who takes bookings. You approve everything it’s allowed to say before it goes live.</p></div></details>
   <details><summary>Will it bring me more enquiries?<i></i></summary><div><p>No. We don’t do ads, content or followers. Ever makes sure the people already messaging you get an answer.</p></div></details>
-  <details><summary>Why is it ₹20,000 for the first five clinics?<i></i></summary><div><p>Because we ask for something back: a case study with real numbers after 30 days, permission to show a blurred screen recording, and two introductions. After the fifth clinic, Install is ₹30,000.</p></div></details>
+  <details><summary>Do I pay anything on top?<i></i></summary><div><p>No. The monthly price covers WhatsApp’s message fees, the messaging platform, the hosting and the AI, for up to 1,000 conversations a month. If you get busier than that, we agree the extra with you before you pay it.</p></div></details>
+  <details><summary>Why is setup ₹20,000 for the first five clinics?<i></i></summary><div><p>Because we ask for something back: a case study with real numbers after 30 days, permission to show a blurred screen recording, and two introductions. After the fifth clinic, setup is ₹30,000.</p></div></details>
 </section>
 </main>
 
@@ -316,14 +324,14 @@ h1 span,h2 span{display:block;color:var(--soft)}
 #call>*{pointer-events:auto}#call h2{font-size:clamp(38px,5vw,74px);max-width:9.500em;margin:auto}
 #call p{margin-top:16px;color:var(--mid)}#call p a{text-underline-offset:.2em;text-decoration-color:var(--soft)}
 #foot{position:relative;background:var(--bg);display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;padding:20px 0 28px;border-top:1px solid var(--line);font-size:15px;color:var(--mid)}
-#foot p{margin-right:auto}#foot a{text-decoration:none;line-height:44px}#foot a:hover{color:var(--ink)}#foot .mark{font-size:22px;font-weight:600;letter-spacing:-.065em;color:var(--ink)}
+#foot p{margin-right:auto}#foot a{text-decoration:none;line-height:44px}#foot a:hover{color:var(--ink)}#foot .mark{font-size:31px;line-height:1;padding-bottom:4px;color:var(--ink)}
 @media(max-width:760px){#last{--R:86vw;--w:27vw;height:calc(var(--R) + var(--w) + 40px)}#call{top:calc(var(--w)*1.2 + 74px)}#foot p{flex-basis:100%}}
 </style>
 <section id="last">
   <div id="wheel" aria-hidden="true"><div></div></div>
   <div id="call"><h2>Message us at an <span>unreasonable hour.</span></h2><div class="go"><a class="btn dark" data-msg href="mailto:hello@everstudio.in">Message us</a></div><p>or write to <a href="mailto:hello@everstudio.in">hello@everstudio.in</a></p></div>
 </section>
-<footer id="foot" class="wrap"><span class="mark">ever</span><p>A studio for AI systems. Conversations shown are samples. Not affiliated with WhatsApp or Meta.</p><a href="https://www.instagram.com/everstudio.in">Instagram</a><a href="mailto:hello@everstudio.in">Email</a><span>© 2026 Ever</span></footer>
+<footer id="foot" class="wrap"><span class="mark ever">ever<b>.</b></span><p>A studio for AI systems. Conversations shown are samples. Not affiliated with WhatsApp or Meta.</p><a href="https://www.instagram.com/everstudio.in">Instagram</a><a href="mailto:hello@everstudio.in">Email</a><span>© 2026 Ever</span></footer>
 
 <style>@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}</style>
 
@@ -436,7 +444,7 @@ const WORDS = {
     morning: 'Good morning അഞ്ജലി, Lumen-ൽ നിന്ന് ദിവ്യയാണ്. ഇന്ന് വൈകിട്ട് 6:30-ന് slot ഉറപ്പാക്കിയിട്ടുണ്ട്.', ok: 'ശരി, thank you',
     remind: 'ഇന്ന് 6:30-ന് കാണാം അഞ്ജലി. വരുമല്ലോ?', b4: ['വരും', 'സമയം മാറ്റണം'], today: 'ഇന്ന്', hint: 'Message' }
 };
-const LINES = [[0, 'The clinic closed at seven.'], [5.6, 'Ever answers while she still has the phone in her hand.'], [21.6, 'Done by 11:41. Nobody had to wake up.'], [28.4, 'In the morning, the clinic picks the time.'], [35.4, 'Two hours before, Ever checks she’s still coming.'], [40.4, 'And the chair isn’t empty.']];
+const LINES = [[0, 'The clinic closed at seven.'], [5.6, 'Ever answers while she still has the phone in her hand.'], [21.6, 'Done in a minute. Nobody had to wake up.'], [28.4, 'In the morning, the clinic picks the time.'], [35.4, 'Two hours before, Ever checks she’s still coming.'], [40.4, 'And the chair isn’t empty.']];
 const END = 44, CLOCK = [[0, 1420], [13, 1420], [13.01, 1421], [25.2, 1421], [28.6, 1985], [33.4, 1985], [35.6, 2430]];
 const DAY = [[25.4, 0], [28.4, 1]], EVE = [[33.4, 0], [35.6, 1]];
 const ZOOM = [[0, 1.13], [2.6, 1.13], [6, 1], [20, 1.02], [23.5, 1.06], [26.8, .95], [29.6, 1], [33.4, 1], [34.6, .96], [36.6, 1.03], [44, 1.03]];
@@ -477,9 +485,9 @@ const measure = () => rows.forEach(r => r.h = r.in.offsetHeight);
 
 $('#line').innerHTML = LINES.map(l => `<p>${l[1]}</p>`).join('');
 const lines = [...$('#line').children];
-$('#board>div').innerHTML = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map(r => '<p>' + [...r].map(c => `<s data-k="${c}">${c}</s>`).join('') + '</p>').join('') + '<p><s class="wd">123</s><s class="sp" data-k=" ">space</s><s class="wd">return</s></p>';
+$('#board>div').innerHTML = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map((r, i) => '<p>' + (i > 1 ? '<s class="fn"><svg width="19" height="18" viewBox="0 0 19 18" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linejoin="round"><path d="M9.500 2 2 9.500h4v6h7v-6h4z"/></svg></s>' : '') + [...r].map(c => `<s data-k="${c}">${c}</s>`).join('') + (i > 1 ? '<s class="fn"><svg width="23" height="18" viewBox="0 0 23 18" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"><path d="M7.500 2.500h11a2.500 2.500 0 0 1 2.500 2.500v8a2.500 2.500 0 0 1-2.500 2.500h-11L1.500 9zM11 6.500l5 5M16 6.500l-5 5"/></svg></s>' : '') + '</p>').join('') + '<p><s class="wd">123</s><s class="sp" data-k=" ">space</s><s class="wd">return</s></p>';
 const caps = [...document.querySelectorAll('#board s[data-k]')];
-const MIC = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="7.200" y="2" width="5.600" height="10" rx="2.800" fill="currentColor"/><path d="M4 9.500a6 6 0 0 0 12 0M10 15.500V18"/></svg>', FLY = '<svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M2.500 3.200 18 10 2.500 16.800l1.600-5.600L11 10 4.100 8.800z"/></svg>';
+const MIC = '<svg width="25" height="22" viewBox="0 0 25 22" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round"><path d="M8.300 4 9.700 2.200h5.600L16.700 4h3.100A2.700 2.700 0 0 1 22.500 6.700v9.600a2.700 2.700 0 0 1-2.700 2.700H5.200a2.700 2.700 0 0 1-2.700-2.700V6.700A2.700 2.700 0 0 1 5.200 4z"/><circle cx="12.500" cy="11.300" r="4"/></svg><svg width="19" height="23" viewBox="0 0 19 23" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"><rect x="6.300" y="1.700" width="6.400" height="11.800" rx="3.200"/><path d="M2.500 10.500a7 7 0 0 0 14 0M9.500 17.500v3.500"/></svg>', FLY = '<svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M2.500 3.200 18 10 2.500 16.800l1.600-5.600L11 10 4.100 8.800z"/></svg>';
 let goNow = '', fieldNow = null;
 
 /* ---------- light on the wall: night, morning, late afternoon ---------- */
@@ -515,7 +523,7 @@ const draw = () => {
   if (seg && t < seg[2]) { const parts = [...new Intl.Segmenter('ml', { granularity: 'grapheme' }).segment(seg[3])].map(x => x.segment), n = Math.ceil(cl((t - seg[0]) / (seg[1] - seg[0])) * parts.length); txt = parts.slice(0, n).join(''); if (t < seg[1] && t > seg[0]) hit = (parts[n - 1] || '').toLowerCase(); }
   const live = seg && t < seg[2], blink = live && (t % 1 < .55 || hit), now = txt + '|' + blink;
   if (now !== fieldNow) { fieldNow = now; f.className = txt ? 'on' : ''; f.textContent = txt || (live ? '' : W.hint); if (live) { const u = document.createElement('u'); u.style.opacity = blink ? 1 : 0; f.append(u); } }
-  const g = txt ? FLY : MIC; if (g !== goNow) { goNow = g; $('#go').innerHTML = g; }
+  const g = txt ? FLY : MIC; if (g !== goNow) { goNow = g; $('#go').innerHTML = g; $('#go').className = txt ? 'on' : ''; }
   $('#go').style.transform = `scale(${seg ? 1 - .16 * Math.max(0, 1 - Math.abs(t - seg[2]) / .14) : 1})`;
   caps.forEach(k => k.classList.toggle('hit', k.dataset.k === hit));
   $('#board').style.height = (seg ? out(cl((t - seg[0] + .5) / .4)) * (1 - io(cl((t - seg[2] - .05) / .4))) * 192 : 0) + 'px';
